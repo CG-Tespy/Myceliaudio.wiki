@@ -4,8 +4,11 @@ Welcome to the Myceliaudio wiki! If you're new here, please take a look at the [
 
 Best go through them in order. 
 
-[[Play-and-Stop-Audio|Playing and Stopping Audio]] <br/>
+[[Playing-and-Stopping-Audio|Playing and Stopping Audio]] <br/>
 
 [[Changing Volume|Changing Volume]] <br/>
 
 [[Nuances of Tracks and TrackGroups|Nuances of Tracks and TrackGroups]] <br/>
+
+== Any Questions? ==
+Please make an issue thread in this repo or email CG-Tespy at gbcabreracgt@gmail.com.
