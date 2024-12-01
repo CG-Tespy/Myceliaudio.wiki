@@ -1,10 +1,8 @@
-Welcome to the Myceliaudio wiki!
+Welcome to the Myceliaudio wiki! If you're new here, please take a look at the [[Requirements|Requirements]] page.
 
 == Tutorials ==
 
 Best go through them in order. 
-
-[[Getting-Started|Getting Started]]<br/>
 
 [[Play-and-Stop-Audio|Playing and Stopping Audio]] <br/>
 
