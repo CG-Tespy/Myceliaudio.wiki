@@ -1,0 +1,115 @@
+== Changing Volume Immediately ==
+
+For a TrackGroup, you call the AudioSystem's SetTrackGroupVol method. For a specific track <u><strong>within</strong></u> a group, you instead go with SetTrackVol. Example code:
+
+<pre>
+float volForGroup = 50f;
+AudioSystem.S.SetTrackGroupVol(TrackGroup.BGMusic, volForGroup);
+
+float volForSpecificTrack = 25f;
+int theTrack = 3;
+AudioSystem.S.SetTrackVol(TrackGroup.BGMusic, theTrack, volForSpecificTrack);
+</pre>
+
+Note that the volume you pass has to be between 0 (for silent) and 100 (loudest the system can go).
+
+== Fading Volume ==
+
+You call the system's FadeTrackVol func for this. But rather than passing in 3 fields, you have to pass in an AlterAudioSourceArgs object. Let's go over a couple of it's fields.
+
+=== Target Value ===
+In this context, this is the volume you want the fade to end with.
+
+=== Fade Duration === 
+How long you want the fade to last.
+
+This also has Track and TrackGroup, which are the same as with PlayAudioArgs. Example code:
+<pre>
+float totalSilence = 0f;
+AlterAudioSourceArgs fadeOut = new AlterAudioSourceArgs()
+{
+    TrackGroup = TrackGroup.BGMusic,
+    TargetValue = totalSilence,
+    Track = 2,
+    FadeDuration = currentFadeDur,
+};
+
+float fullVolume = 100f;
+AlterAudioSourceArgs fadeIn = new AlterAudioSourceArgs()
+{
+    TrackGroup = TrackGroup.BGMusic,
+    TargetValue = fullVolume,
+    Track = 3,
+    FadeDuration = currentFadeDur,
+};
+
+AudioSys.FadeTrackVol(fadeOut);
+AudioSys.FadeTrackVol(fadeIn);
+</pre>
+
+== Crossfading Volume ==
+First, imagine that you're making a game where in the overworld, a peaceful song plays. And when the player runs into an enemy, the peaceful song fades out while a battle theme fades in. This is what we call crossfading. As for how to pull it off... You have the peaceful song start playing in Track 0 of the BGMusic Group. At the same time, you have the battle theme play in Track 1 of that same group. Something like this:
+
+<pre>
+protected virtual void Foo()
+{
+    int battleThemeTrack = 1;
+    float totalSilence = 0;
+    AudioSystem.S.SetTrackVol(TrackGroup.BGMusic, battleThemeTrack, totalSilence);
+
+    int peacefulSongTrack = 0;
+    PlayAudioArgs playPeacefulSong = new PlayAudioArgs()
+    {
+        Clip = _peacefulSong,
+        TrackGroup = TrackGroup.BGMusic,
+        Track = peacefulSongTrack,
+        // Insert other fields being set as you like here
+    };
+
+    AudioSystem.S.Play(playPeacefulSong);
+
+    PlayAudioArgs playBattleTheme = new PlayAudioArgs()
+    {
+        Clip = _battleTheme,
+        TrackGroup = TrackGroup.BGMusic,
+        Track = battleThemeTrack,
+        // Insert other fields being set as you like here
+    };
+
+    AudioSystem.S.Play(playBattleTheme);
+    // ^Since we set the battle track to silent, the player shouldn't hear it at this time.
+}
+</pre>
+
+And when you want to do the crossfade, you'd do something like this:
+
+<pre>
+protected virtual void Bar()
+{
+    int peacefulSongTrack = 0;
+    float totalSilence = 0, howLongToFade = 2f;
+
+    AlterAudioSourceArgs fadeOutPeacefulSong = new AlterAudioSourceArgs()
+    {
+        TargetValue = totalSilence,
+        TrackGroup = TrackGroup.BGMusic,
+        Track = peacefulSongTrack,
+        FadeDuration = howLongToFade,
+        // other fields, yadda yadda
+    };
+
+    float fullVolume = 100f;
+    int battleThemeTrack = 1;
+    AlterAudioSourceArgs fadeInBattleTheme = new AlterAudioSourceArgs()
+    {
+        TargetValue = fullVolume,
+        TrackGroup = TrackGroup.BGMusic,
+        Track = battleThemeTrack,
+        FadeDuration = howLongToFade,
+        // yabba dabba ding dong
+    };
+
+    AudioSystem.S.FadeTrackVolume(fadeOutPeacefulSong);
+    AudioSystem.S.FadeTrackVolume(fadeInBattleTheme);
+}
+</pre>
