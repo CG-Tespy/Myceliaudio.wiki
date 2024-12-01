@@ -8,6 +8,4 @@ Best go through them in order.
 
 [[Changing Volume|Changing Volume]] <br/>
 
-[[Fading Audio|Fading Audio]] <br/>
-
 [[Nuances of Tracks and TrackGroups|Nuances of Tracks and TrackGroups]] <br/>
