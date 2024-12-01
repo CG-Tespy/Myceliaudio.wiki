@@ -1,0 +1,16 @@
+== Requirements ==
+
+We assume that you already have a good foundation with the following:
+
+    • Using the Unity Editor
+    • Scripting with Unity
+
+If you don’t have both, then it's best that you take a course to get yourself caught up. You'll probably get lost otherwise. A couple courses we recommend:
+
+    • GameDevTV’s...
+        ◦ Complete Unity 2D Developer: Create Your Own 2D Games Using Unity C#
+        ◦ Complete Unity 3D Developer: Design & Develop 3D Unity games Using C#
+    • Zenva Academy’s...
+        ◦ Unity Associate Programmer Certification Pathway (basically one big course made of several)
+
+Complete at least one of those, and you’re all set! By the way, we're not sponsored… unfortunately.
